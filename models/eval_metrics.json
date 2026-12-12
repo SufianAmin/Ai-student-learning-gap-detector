@@ -1,0 +1,78 @@
+{
+  "best_model_name": "Logistic Regression",
+  "n_total_records": 1440,
+  "n_train_students": 135,
+  "n_test_students": 45,
+  "positive_rate_pct": 59.0,
+  "comparison": [
+    {
+      "model": "Logistic Regression",
+      "cv_f1_mean": 0.958,
+      "test_accuracy": 0.942,
+      "test_precision": 0.951,
+      "test_recall": 0.955,
+      "test_f1": 0.953,
+      "test_roc_auc": 0.991
+    },
+    {
+      "model": "Random Forest",
+      "cv_f1_mean": 0.946,
+      "test_accuracy": 0.911,
+      "test_precision": 0.917,
+      "test_recall": 0.941,
+      "test_f1": 0.929,
+      "test_roc_auc": 0.98
+    },
+    {
+      "model": "Gradient Boosting",
+      "cv_f1_mean": 0.944,
+      "test_accuracy": 0.919,
+      "test_precision": 0.925,
+      "test_recall": 0.946,
+      "test_f1": 0.935,
+      "test_roc_auc": 0.981
+    }
+  ],
+  "confusion_matrix": [
+    [
+      127,
+      11
+    ],
+    [
+      10,
+      212
+    ]
+  ],
+  "feature_importance": [
+    {
+      "feature": "prior_topic_acc",
+      "label": "Prior Topic Accuracy (%)",
+      "importance": 0.3654
+    },
+    {
+      "feature": "overall_student_acc",
+      "label": "Overall Student Accuracy (%)",
+      "importance": 0.1435
+    },
+    {
+      "feature": "avg_time_sec",
+      "label": "Avg. Response Latency (sec)",
+      "importance": 0.1378
+    },
+    {
+      "feature": "difficulty_level",
+      "label": "Topic Difficulty (1\u20133)",
+      "importance": 0.1263
+    },
+    {
+      "feature": "attempt_count",
+      "label": "Prior Attempts Count",
+      "importance": 0.115
+    },
+    {
+      "feature": "semantic_score",
+      "label": "NLP Concept Score (0\u20131)",
+      "importance": 0.112
+    }
+  ]
+}
