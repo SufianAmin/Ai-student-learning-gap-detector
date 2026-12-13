@@ -71,11 +71,12 @@ def render_sidebar() -> tuple[str, dict, float]:
 
         students = list_students()
         student_options = {f"{s['roll_no']} — {s['name']}": s for s in students}
-        selected_student = students[0]
+        default_idx = next((i for i, s in enumerate(students) if s["roll_no"] == "SP23-BCS-026"), 0)
+        selected_student = students[default_idx]
 
         if role == "Student Portal":
             st.subheader("Student Sign-In")
-            choice = st.selectbox("Active Student", list(student_options.keys()), index=0)
+            choice = st.selectbox("Active Student", list(student_options.keys()), index=default_idx)
             selected_student = student_options[choice]
 
             with st.expander("Register New Student"):
@@ -124,10 +125,25 @@ def render_student_overview(student: dict, threshold: float) -> None:
             color_discrete_map={"Knowledge Gap": "#e11d48", "Mastered": "#059669"},
             hover_data=["subject", "attempts", "avg_time_sec", "avg_difficulty"],
             title=f"Topic-Level Mastery vs. {threshold:.0f}% Threshold",
-            labels={"accuracy_pct": "Accuracy (%)", "topic": "Topic"},
+            labels={"accuracy_pct": "Accuracy (%)", "topic": "Topic", "status": ""},
         )
-        fig_bar.add_vline(x=threshold, line_dash="dash", line_color="#d97706", annotation_text=f"Threshold ({threshold:.0f}%)")
-        fig_bar.update_layout(xaxis_range=[0, 105], height=430, margin=dict(l=10, r=15, t=45, b=10))
+        fig_bar.add_vline(
+            x=threshold,
+            line_dash="dash",
+            line_width=2,
+            line_color="#f59e0b",
+            layer="below",
+            annotation_text=f"Threshold ({threshold:.0f}%)",
+            annotation_position="top",
+            annotation_yshift=8,
+            annotation_font=dict(color="#f59e0b", size=12),
+        )
+        fig_bar.update_layout(
+            xaxis_range=[0, 108],
+            height=460,
+            margin=dict(l=10, r=20, t=70, b=55),
+            legend=dict(orientation="h", yanchor="top", y=-0.16, xanchor="center", x=0.5, title_text=""),
+        )
         st.plotly_chart(fig_bar, width="stretch")
 
     with col_right:
@@ -146,14 +162,15 @@ def render_student_overview(student: dict, threshold: float) -> None:
                 r=[threshold] * len(df_topics),
                 theta=df_topics["topic"].tolist(),
                 name=f"Threshold ({threshold:.0f}%)",
-                line=dict(color="#d97706", dash="dash"),
+                line=dict(color="#f59e0b", dash="dash"),
             )
         )
         fig_radar.update_layout(
             polar=dict(radialaxis=dict(visible=True, range=[0, 100])),
             title="Mastery Radar Profile",
-            height=430,
-            margin=dict(l=30, r=30, t=45, b=20),
+            height=460,
+            margin=dict(l=65, r=65, t=60, b=55),
+            legend=dict(orientation="h", yanchor="top", y=-0.16, xanchor="center", x=0.5),
         )
         st.plotly_chart(fig_radar, width="stretch")
 
